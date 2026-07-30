@@ -1,101 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8" />
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <meta name="description"
-        content="Daula Consulting provides website creation, marketing, branding, printing, decor, events, media and complete business solutions." />
-
-    <title>Daula Consulting | Complete Business Solutions</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="styles.css" />
-</head>
-
-<body>
-
-    <div class="noise"></div>
-
-    <header class="site-header" id="top">
-
-        <div class="container nav-wrap">
-
-            <a class="brand" href="#top" aria-label="Daula Consulting home">
-
-                <span class="brand-mark">
-                    <span>D</span>
-                </span>
-
-                <span class="brand-copy">
-                    <strong>DAULA</strong>
-                    <small>CONSULTING INC.</small>
-                </span>
-
-            </a>
-
-            <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-            <nav class="main-nav" aria-label="Primary navigation">
-                <a href="#about">About</a>
-                <a href="#services">Services</a>
-                <a href="#process">Process</a>
-                <a href="#work">Our Work</a>
-
-                <a href="#contact" class="nav-cta">
-                    Start a Project
-                </a>
-            </nav>
-
-        </div>
-
-    </header>
+<%- include("partials/header") %>
 
     <main>
 
-        <!-- HERO SECTION -->
+        <!-- VIDEO HERO -->
 
         <section class="hero">
 
-            <div class="hero-glow"></div>
+            <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+                poster="/images/hero-poster.jpg">
+                <source src="/videos/daula-hero.mp4" type="video/mp4">
+            </video>
 
-            <div class="container hero-grid">
+            <div class="hero-overlay"></div>
+            <div class="hero-grid-overlay"></div>
+            <div class="hero-gold-glow"></div>
+
+            <div class="container hero-container">
 
                 <div class="hero-content reveal">
 
                     <p class="eyebrow">
-                        One Partner. Every Business Solution.
+                        Premium Business Solutions
                     </p>
 
                     <h1>
-                        We build brands that
-                        <em>look powerful</em>
-                        and perform.
+                        One Partner.
+                        <em>Every Business Solution.</em>
                     </h1>
 
                     <p class="hero-text">
-                        From websites and marketing to printing, decor, media,
-                        events and business support, Daula Consulting brings
-                        every service together under one trusted name.
+                        Websites, marketing, branding, printing, media,
+                        event decor and trusted vendor coordination—all
+                        managed through one professional point of contact.
                     </p>
 
                     <div class="hero-actions">
 
                         <a class="btn btn-gold" href="#contact">
-                            Book a Consultation
+                            Start Your Project
+                            <span>↗</span>
                         </a>
 
                         <a class="btn btn-outline" href="#services">
@@ -108,7 +51,7 @@
 
                         <div>
                             <strong>10+</strong>
-                            <span>Years of media experience</span>
+                            <span>Years of experience</span>
                         </div>
 
                         <div>
@@ -118,78 +61,83 @@
 
                         <div>
                             <strong>1</strong>
-                            <span>Reliable point of contact</span>
+                            <span>Point of contact</span>
                         </div>
 
                     </div>
 
                 </div>
 
-                <div class="hero-visual reveal delay-1" aria-hidden="true">
+            </div>
 
-                    <div class="visual-card card-a">
-                        <span>01</span>
-                        <strong>Strategy</strong>
-                    </div>
+            <a class="scroll-indicator" href="#about" aria-label="Scroll to the about section">
+                <span>Discover More</span>
+                <i>↓</i>
+            </a>
 
-                    <div class="visual-card card-b">
-                        <span>02</span>
-                        <strong>Design</strong>
-                    </div>
+        </section>
 
-                    <div class="visual-card card-c">
-                        <span>03</span>
-                        <strong>Growth</strong>
-                    </div>
+        <!-- SERVICE STRIP -->
 
-                    <div class="gold-orbit"></div>
+        <section class="trust-strip">
 
-                    <div class="monogram">
-                        DC
-                    </div>
+            <div class="trust-track">
+
+                <div class="trust-group">
+
+                    <span>Website Creation</span>
+                    <i>◆</i>
+
+                    <span>Marketing</span>
+                    <i>◆</i>
+
+                    <span>Branding</span>
+                    <i>◆</i>
+
+                    <span>Printing</span>
+                    <i>◆</i>
+
+                    <span>Event Decor</span>
+                    <i>◆</i>
+
+                    <span>Media</span>
+                    <i>◆</i>
+
+                    <span>Vendor Coordination</span>
+                    <i>◆</i>
+
+                </div>
+
+                <div class="trust-group" aria-hidden="true">
+
+                    <span>Website Creation</span>
+                    <i>◆</i>
+
+                    <span>Marketing</span>
+                    <i>◆</i>
+
+                    <span>Branding</span>
+                    <i>◆</i>
+
+                    <span>Printing</span>
+                    <i>◆</i>
+
+                    <span>Event Decor</span>
+                    <i>◆</i>
+
+                    <span>Media</span>
+                    <i>◆</i>
+
+                    <span>Vendor Coordination</span>
+                    <i>◆</i>
 
                 </div>
 
             </div>
 
-            <div class="scroll-note">
-                Scroll to discover
-                <span>↓</span>
-            </div>
-
         </section>
 
-        <!-- SERVICES STRIP -->
-
-        <section class="trust-strip">
-
-            <div class="container trust-inner">
-
-                <span>Websites</span>
-                <i>◆</i>
-
-                <span>Marketing</span>
-                <i>◆</i>
-
-                <span>Branding</span>
-                <i>◆</i>
-
-                <span>Printing</span>
-                <i>◆</i>
-
-                <span>Decor</span>
-                <i>◆</i>
-
-                <span>Media</span>
-                <i>◆</i>
-
-                <span>Events</span>
-
-            </div>
-
-        </section>
-
-        <!-- ABOUT SECTION -->
+        <!-- ABOUT -->
 
         <section class="section about" id="about">
 
@@ -210,17 +158,21 @@
                 <div class="about-copy reveal delay-1">
 
                     <p class="lead">
-                        You should not need five different companies to move
-                        one idea forward.
+                        You should not need five different companies
+                        to move one idea forward.
                     </p>
 
                     <p>
-                        Daula Consulting connects strategy, creative services
-                        and trusted vendors through one professional point of
-                        contact. Whether you are launching a business, promoting
-                        an event, improving your brand or managing a major
-                        campaign, we help coordinate every detail from concept
-                        to completion.
+                        Daula Consulting connects creative services,
+                        business solutions and trusted vendors through
+                        one professional point of contact.
+                    </p>
+
+                    <p>
+                        Whether you are launching a company, promoting
+                        an event, creating a website, improving your
+                        branding or coordinating a major campaign, we
+                        help manage every detail from concept to completion.
                     </p>
 
                     <a class="text-link" href="#contact">
@@ -234,7 +186,7 @@
 
         </section>
 
-        <!-- SERVICES SECTION -->
+        <!-- SERVICES -->
 
         <section class="section services" id="services">
 
@@ -247,11 +199,12 @@
                     </p>
 
                     <h2>
-                        Everything your brand needs to move forward.
+                        Everything your business needs to move forward.
                     </h2>
 
                     <p>
-                        Choose one service or let us coordinate the complete project.
+                        Choose one service or let us coordinate the
+                        complete project.
                     </p>
 
                 </div>
@@ -273,8 +226,8 @@
                         </h3>
 
                         <p>
-                            Modern, mobile-friendly websites built around your
-                            goals, audience and brand.
+                            Modern, responsive websites designed around
+                            your goals, audience and brand.
                         </p>
 
                         <ul>
@@ -301,8 +254,8 @@
                         </h3>
 
                         <p>
-                            Campaigns that increase awareness, strengthen
-                            reputation and encourage action.
+                            Strategic campaigns that increase awareness,
+                            build credibility and encourage action.
                         </p>
 
                         <ul>
@@ -329,8 +282,8 @@
                         </h3>
 
                         <p>
-                            A polished visual identity that helps your business
-                            look credible and memorable.
+                            A professional visual identity that helps your
+                            company look credible and memorable.
                         </p>
 
                         <ul>
@@ -357,8 +310,8 @@
                         </h3>
 
                         <p>
-                            Professional print production through a dependable
-                            network of vendors.
+                            Professional printing and production managed
+                            through dependable vendors.
                         </p>
 
                         <ul>
@@ -385,12 +338,12 @@
                         </h3>
 
                         <p>
-                            Stylish event environments and coordinated support
-                            for memorable experiences.
+                            Coordinated event environments that look polished,
+                            professional and memorable.
                         </p>
 
                         <ul>
-                            <li>Corporate decor</li>
+                            <li>Corporate event decor</li>
                             <li>Stage and backdrop design</li>
                             <li>Vendor coordination</li>
                             <li>Event promotion</li>
@@ -413,13 +366,13 @@
                         </h3>
 
                         <p>
-                            Clear messaging and media support backed by more
-                            than a decade of experience.
+                            Media and communications support backed by
+                            more than a decade of industry experience.
                         </p>
 
                         <ul>
                             <li>Media buying</li>
-                            <li>Radio and digital promotions</li>
+                            <li>Radio promotions</li>
                             <li>Public relations support</li>
                             <li>Content and messaging</li>
                         </ul>
@@ -431,7 +384,7 @@
                 <div class="more-services reveal">
 
                     <span>
-                        Also available:
+                        Also available
                     </span>
 
                     <p>
@@ -446,7 +399,67 @@
 
         </section>
 
-        <!-- PROCESS SECTION -->
+        <!-- SIGNATURE MESSAGE -->
+
+        <section class="section signature">
+
+            <div class="container signature-grid">
+
+                <div class="signature-title reveal">
+
+                    <p class="eyebrow">
+                        One Call Does It All
+                    </p>
+
+                    <h2>
+                        Stop managing multiple companies.
+                    </h2>
+
+                </div>
+
+                <div class="signature-list reveal delay-1">
+
+                    <div>
+                        <span>Need a website?</span>
+                        <i>✓</i>
+                    </div>
+
+                    <div>
+                        <span>Need marketing?</span>
+                        <i>✓</i>
+                    </div>
+
+                    <div>
+                        <span>Need printing or signage?</span>
+                        <i>✓</i>
+                    </div>
+
+                    <div>
+                        <span>Need event decor?</span>
+                        <i>✓</i>
+                    </div>
+
+                    <div>
+                        <span>Need media support?</span>
+                        <i>✓</i>
+                    </div>
+
+                    <div>
+                        <span>Need a trusted vendor?</span>
+                        <i>✓</i>
+                    </div>
+
+                    <p>
+                        One call. One partner. Every business solution.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROCESS -->
 
         <section class="section process" id="process">
 
@@ -474,8 +487,8 @@
                             <h3>Discover</h3>
 
                             <p>
-                                We learn about your goals, audience, timeline
-                                and budget.
+                                We learn about your goals, audience,
+                                timeline and budget.
                             </p>
                         </div>
 
@@ -489,8 +502,8 @@
                             <h3>Plan</h3>
 
                             <p>
-                                We build a practical solution and coordinate the
-                                right services and vendors.
+                                We create a practical solution and identify
+                                the services and vendors required.
                             </p>
                         </div>
 
@@ -504,8 +517,8 @@
                             <h3>Create</h3>
 
                             <p>
-                                Our team develops the design, content, campaign
-                                or experience.
+                                We develop the design, content, campaign,
+                                website or event experience.
                             </p>
                         </div>
 
@@ -519,8 +532,8 @@
                             <h3>Deliver</h3>
 
                             <p>
-                                We manage final production and help bring the
-                                project to market.
+                                We coordinate final production and help bring
+                                your project to the public.
                             </p>
                         </div>
 
@@ -532,7 +545,7 @@
 
         </section>
 
-        <!-- WORK SECTION -->
+        <!-- WORK -->
 
         <section class="section work" id="work">
 
@@ -565,8 +578,8 @@
                             </h3>
 
                             <p>
-                                Responsive design, clear messaging and a strong
-                                customer journey.
+                                Responsive design, strong messaging and a
+                                clear customer journey.
                             </p>
 
                         </div>
@@ -607,8 +620,8 @@
                             </h3>
 
                             <p>
-                                Coordinated details that create a polished and
-                                memorable event.
+                                Coordinated details that create a professional
+                                and memorable experience.
                             </p>
 
                         </div>
@@ -621,7 +634,7 @@
 
         </section>
 
-        <!-- STATEMENT SECTION -->
+        <!-- STATEMENT -->
 
         <section class="section statement">
 
@@ -644,7 +657,7 @@
 
         </section>
 
-        <!-- CONTACT SECTION -->
+        <!-- CONTACT -->
 
         <section class="section contact" id="contact">
 
@@ -661,25 +674,34 @@
                     </h2>
 
                     <p>
-                        Share what you are working on, and we will help identify
+                        Share what you are working on. We will help identify
                         the right services, approach and next steps.
                     </p>
 
                     <div class="contact-details">
 
                         <a href="mailto:info@daulaconsulting.ca">
+
                             <span>Email</span>
+
                             info@daulaconsulting.ca
+
                         </a>
 
                         <a href="tel:+16040000000">
+
                             <span>Phone</span>
+
                             604-000-0000
+
                         </a>
 
                         <div>
+
                             <span>Serving</span>
+
                             Businesses and organizations across British Columbia
+
                         </div>
 
                     </div>
@@ -693,13 +715,13 @@
                         <label>
                             Full Name
 
-                            <input type="text" name="name" placeholder="Your name" required />
+                            <input type="text" name="name" placeholder="Your name" required>
                         </label>
 
                         <label>
                             Business Name
 
-                            <input type="text" name="business" placeholder="Company or organization" />
+                            <input type="text" name="business" placeholder="Company or organization">
                         </label>
 
                     </div>
@@ -709,13 +731,13 @@
                         <label>
                             Email
 
-                            <input type="email" name="email" placeholder="you@example.com" required />
+                            <input type="email" name="email" placeholder="you@example.com" required>
                         </label>
 
                         <label>
                             Phone
 
-                            <input type="tel" name="phone" placeholder="604-000-0000" />
+                            <input type="tel" name="phone" placeholder="604-000-0000">
                         </label>
 
                     </div>
@@ -724,6 +746,7 @@
                         Services Needed
 
                         <select name="service" required>
+
                             <option value="">
                                 Select a service
                             </option>
@@ -755,6 +778,7 @@
                             <option>
                                 Multiple Services
                             </option>
+
                         </select>
 
                     </label>
@@ -772,7 +796,7 @@
                     </button>
 
                     <p class="form-note" id="formNote">
-                        This form opens your email application.
+                        This form currently opens your email application.
                     </p>
 
                 </form>
@@ -783,78 +807,4 @@
 
     </main>
 
-    <!-- FOOTER -->
-
-    <footer class="site-footer">
-
-        <div class="container footer-grid">
-
-            <div>
-
-                <a class="brand footer-brand" href="#top">
-
-                    <span class="brand-mark">
-                        <span>D</span>
-                    </span>
-
-                    <span class="brand-copy">
-                        <strong>DAULA</strong>
-                        <small>CONSULTING INC.</small>
-                    </span>
-
-                </a>
-
-                <p>
-                    Complete business solutions, delivered through one
-                    trusted partner.
-                </p>
-
-            </div>
-
-            <div class="footer-links">
-
-                <strong>
-                    Explore
-                </strong>
-
-                <a href="#about">About</a>
-                <a href="#services">Services</a>
-                <a href="#process">Process</a>
-                <a href="#contact">Contact</a>
-
-            </div>
-
-            <div class="footer-links">
-
-                <strong>
-                    Connect
-                </strong>
-
-                <a href="#">Instagram</a>
-                <a href="#">LinkedIn</a>
-                <a href="#">Facebook</a>
-
-            </div>
-
-        </div>
-
-        <div class="container footer-bottom">
-
-            <span>
-                © <span id="year"></span>
-                Daula Consulting Inc. All rights reserved.
-            </span>
-
-            <span>
-                Built for bold ideas.
-            </span>
-
-        </div>
-
-    </footer>
-
-    <script src="script.js"></script>
-
-</body>
-
-</html>
+    <%- include("partials/footer") %>
