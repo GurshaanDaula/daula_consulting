@@ -1,96 +1,205 @@
-const header = document.querySelector(".site-header");
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".main-nav");
-const navigationLinks = document.querySelectorAll(".main-nav a");
-const inquiryForm = document.getElementById("inquiryForm");
+// =====================================
+// HEADER SCROLL
+// =====================================
+
+const header =
+    document.querySelector(".site-header");
 
 window.addEventListener("scroll", () => {
-    if (!header) {
-        return;
-    }
+    if (!header) return;
 
-    header.classList.toggle("scrolled", window.scrollY > 30);
+    header.classList.toggle(
+        "scrolled",
+        window.scrollY > 30
+    );
 });
 
+
+// =====================================
+// MOBILE MENU
+// =====================================
+
+const menuButton =
+    document.querySelector(".menu-toggle");
+
+const navigation =
+    document.querySelector(".main-nav");
+
+const navigationLinks =
+    document.querySelectorAll(".main-nav a");
+
 if (menuButton && navigation) {
-    menuButton.addEventListener("click", () => {
-        const menuIsOpen = navigation.classList.toggle("open");
 
-        menuButton.classList.toggle("active", menuIsOpen);
+    menuButton.addEventListener(
+        "click",
+        () => {
 
-        menuButton.setAttribute(
-            "aria-expanded",
-            String(menuIsOpen)
-        );
+            const isOpen =
+                navigation.classList.toggle("open");
 
-        document.body.classList.toggle(
-            "menu-open",
-            menuIsOpen
-        );
-    });
+            menuButton.classList.toggle(
+                "active",
+                isOpen
+            );
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            document.body.classList.toggle(
+                "menu-open",
+                isOpen
+            );
+        }
+    );
+
 }
 
+
 navigationLinks.forEach((link) => {
+
     link.addEventListener("click", () => {
+
         navigation?.classList.remove("open");
-        menuButton?.classList.remove("active");
+
+        menuButton?.classList.remove(
+            "active"
+        );
 
         menuButton?.setAttribute(
             "aria-expanded",
             "false"
         );
 
-        document.body.classList.remove("menu-open");
+        document.body.classList.remove(
+            "menu-open"
+        );
+
     });
+
 });
 
-const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) {
-                return;
-            }
 
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+// =====================================
+// INTERACTIVE SERVICES
+// =====================================
+
+const serviceRows =
+    document.querySelectorAll(
+        ".service-row"
+    );
+
+const previewTitle =
+    document.getElementById(
+        "servicePreviewTitle"
+    );
+
+const previewDescription =
+    document.getElementById(
+        "servicePreviewDescription"
+    );
+
+const previewVisual =
+    document.getElementById(
+        "servicePreviewVisual"
+    );
+
+
+serviceRows.forEach((row) => {
+
+    const updateService = () => {
+
+        serviceRows.forEach((item) => {
+            item.classList.remove("active");
         });
-    },
-    {
-        threshold: 0.12
-    }
-);
 
-document.querySelectorAll(".reveal").forEach((element) => {
-    revealObserver.observe(element);
+        row.classList.add("active");
+
+        if (previewTitle) {
+            previewTitle.textContent =
+                row.dataset.title;
+        }
+
+        if (previewDescription) {
+            previewDescription.textContent =
+                row.dataset.description;
+        }
+
+        if (previewVisual) {
+
+            const initials =
+                row.dataset.title
+                    .split(" ")
+                    .filter(word =>
+                        word.length > 2
+                    )
+                    .map(word =>
+                        word[0]
+                    )
+                    .join("")
+                    .substring(0, 2)
+                    .toUpperCase();
+
+            previewVisual.textContent =
+                initials || "DC";
+        }
+
+    };
+
+
+    row.addEventListener(
+        "mouseenter",
+        updateService
+    );
+
+    row.addEventListener(
+        "click",
+        updateService
+    );
+
 });
 
-if (inquiryForm) {
-    inquiryForm.addEventListener("submit", (event) => {
-        event.preventDefault();
 
-        const formData = new FormData(inquiryForm);
+// =====================================
+// SMOOTH ANCHOR SCROLLING
+// =====================================
 
-        const name = formData.get("name");
-        const business = formData.get("business");
-        const email = formData.get("email");
-        const phone = formData.get("phone");
-        const service = formData.get("service");
-        const message = formData.get("message");
+document
+    .querySelectorAll(
+        'a[href^="#"]'
+    )
+    .forEach((link) => {
 
-        const subject = encodeURIComponent(
-            `Daula Consulting Inquiry - ${service}`
+        link.addEventListener(
+            "click",
+            function (event) {
+
+                const targetId =
+                    this.getAttribute("href");
+
+                if (
+                    !targetId ||
+                    targetId === "#"
+                ) {
+                    return;
+                }
+
+                const target =
+                    document.querySelector(
+                        targetId
+                    );
+
+                if (!target) return;
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            }
         );
 
-        const emailBody = encodeURIComponent(
-            `Name: ${name}\n` +
-            `Business: ${business || "Not provided"}\n` +
-            `Email: ${email}\n` +
-            `Phone: ${phone || "Not provided"}\n` +
-            `Service: ${service}\n\n` +
-            `Project Details:\n${message}`
-        );
-
-        window.location.href =
-            `mailto:info@daulaconsulting.ca?subject=${subject}&body=${emailBody}`;
     });
-}
