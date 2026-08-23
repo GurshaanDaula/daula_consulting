@@ -1627,3 +1627,75 @@ button {
     }
 
 }
+
+/* FIX MOBILE HORIZONTAL OVERFLOW */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+@media (max-width: 580px) {
+
+    .brand-manifesto {
+        width: 100%;
+        max-width: 100vw;
+        overflow: hidden;
+
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .manifesto-line {
+        width: 100%;
+
+        font-size: clamp(3.5rem, 17vw, 5.5rem);
+
+        line-height: 0.85;
+
+        letter-spacing: -0.045em;
+
+        white-space: normal;
+    }
+
+    .manifesto-line span {
+        display: block;
+        max-width: 100%;
+    }
+
+    .manifesto-line.middle {
+        margin-left: 0;
+        padding-left: 12%;
+    }
+
+    .manifesto-line.right {
+        text-align: right;
+    }
+
+    .manifesto-bottom {
+        width: 100%;
+
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 10px 14px;
+
+        margin-top: 65px;
+
+        padding: 0 5px;
+
+        font-size: 0.55rem;
+        line-height: 1.7;
+
+        text-align: center;
+    }
+}
+
+main,
+section,
+header,
+footer {
+    max-width: 100%;
+}
